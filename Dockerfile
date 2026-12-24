@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/hi/core-runtime:2.43-openssl-fips-builder@sha256:cc593839c02ffdc895e0a800d8bb90bf74da05211d291f784e291a041511bd6f AS base
+FROM registry.access.redhat.com/hi/core-runtime:2.43-openssl-fips-builder@sha256:641429ea16a65e17bfc19919e68fcfb9e87049afe505365f8a78179e2fe33d0b AS base
 
 USER root
 
@@ -106,7 +106,7 @@ RUN ln --verbose --symbolic /opt/app-root/src /opt/app-root/app && \
 
 
 # Runtime
-FROM registry.access.redhat.com/hi/core-runtime:2.43-openssl-fips@sha256:9df4ea446bca838eee1e6404ecac12c1824c0a2f1945aaf6f5b720f2188339b0
+FROM registry.access.redhat.com/hi/core-runtime:2.43-openssl-fips@sha256:d140cab00e7a1bd77803a84c3f5028645aa2ff0db9f7c87ce1531f5d42c342e3
 
 COPY --from=base /usr/local/openresty /usr/local/openresty
 COPY --from=base /usr/local/share/lua /usr/local/share/lua
